@@ -1,336 +1,891 @@
-import { useState, useEffect } from "react";
-
-const INITIAL_DATA = {
-  vision: {
-    headline: "She is already what she is becoming.",
-    pillars: ["Present mother & wife", "Financial ease", "Solarium growing quietly"],
-    affirmation: "Money flows to me steadily, without urgency.\nMy work is rooted. My home is soft.\nI am building something that lasts."
-  },
-  sections: {
-    daily: {
-      label: "Daily & Weekly",
-      groups: [
-        { title: "Every Morning", items: [
-          { id: "d1", text: "Read your vision anchor before screens", note: "Roots the day before the noise starts" },
-          { id: "d2", text: "Name one feeling in your body. One herb ally.", note: "Keeps emotional herbalism living in you" }
-        ]},
-        { title: "During the Day", items: [
-          { id: "d3", text: "One micro-action toward money clarity", note: "Invoice, check a number, record one expense" },
-          { id: "d4", text: "Solarium or Gilded Root: one thing moved forward", note: "Text, email, note — small counts" }
-        ]},
-        { title: "Every Evening", items: [
-          { id: "d5", text: "One win written down, however small", note: "" },
-          { id: "d6", text: "Transition ritual before mom/wife time", note: "Change clothes, tea, herb — mark the shift" }
-        ]},
-        { title: "Monday", items: [
-          { id: "d7", text: "Money check-in: income, invoices, one intention", note: "" },
-          { id: "d8", text: "Set your 3 priorities for the week (not 10)", note: "" }
-        ]},
-        { title: "Midweek", items: [
-          { id: "d9", text: "Solarium/Gilded Root block — even 20 minutes", note: "Tincture notes, supplier contact, review" },
-          { id: "d10", text: "Emotional check: what am I carrying that isn't mine?", note: "" }
-        ]},
-        { title: "Sunday", items: [
-          { id: "d11", text: "Review the week without judgment — what worked?", note: "" },
-          { id: "d12", text: "Prep one thing to reduce Monday friction", note: "Intake forms, herb orders, etc." }
-        ]}
-      ]
-    },
-    money: {
-      label: "Money",
-      groups: [
-        { title: "Get Clear (Do Once)", items: [
-          { id: "m1", text: "List every income stream: clinical, Solarium, Gilded Root", note: "" },
-          { id: "m2", text: "Confirm your bookkeeper has everything current", note: "" },
-          { id: "m3", text: "Set a baseline 'enough' monthly number", note: "What actually covers ease?" },
-          { id: "m4", text: "Open a dedicated Solarium savings sub-account", note: "" },
-          { id: "m5", text: "Know your outstanding invoices by end of this week", note: "" }
-        ]},
-        { title: "Build Flow (Ongoing)", items: [
-          { id: "m6", text: "Confirm Gilded Root supply agreement with Jocelyn", note: "Formalize before launch, however simply" },
-          { id: "m7", text: "Price the 5 tincture bar drinks with margin built in", note: "" },
-          { id: "m8", text: "Set a reorder rhythm — never scramble for stock", note: "" },
-          { id: "m9", text: "Track clinical income weekly — even a tally in notes", note: "" },
-          { id: "m10", text: "Quarterly: raise clinical rates if at capacity", note: "" }
-        ]}
-      ]
-    },
-    solarium: {
-      label: "Solarium",
-      groups: [
-        { title: "Growing Quietly", items: [
-          { id: "s1", text: "Finalize 5 tincture bar drinks for Gilded Root", note: "" },
-          { id: "s2", text: "Document Babusyna Wisdom brand guidelines", note: "Even one page" },
-          { id: "s3", text: "Set herb reorder triggers for 130-herb inventory", note: "" },
-          { id: "s4", text: "Plan one Instagram post per week", note: "" },
-          { id: "s5", text: "Identify products to expand as demand grows", note: "" }
-        ]}
-      ]
-    },
-    gilded: {
-      label: "Gilded Root",
-      groups: [
-        { title: "Setting the Foundation", items: [
-          { id: "g1", text: "Align with Jocelyn on launch timeline & supply needs", note: "" },
-          { id: "g2", text: "Draft simple supply agreement — informal to start", note: "" },
-          { id: "g3", text: "Confirm tincture bar menu & portion sizes", note: "" },
-          { id: "g4", text: "Create labels with Babusyna Wisdom identity", note: "" },
-          { id: "g5", text: "Set monthly check-in cadence with Jocelyn", note: "" }
-        ]}
-      ]
-    },
-    clinical: {
-      label: "Clinical",
-      groups: [
-        { title: "Hold Without Overextending", items: [
-          { id: "c1", text: "Review intake process — what creates friction?", note: "" },
-          { id: "c2", text: "Set a patient capacity ceiling you can honour", note: "" },
-          { id: "c3", text: "Confirm admin has what they need", note: "" },
-          { id: "c4", text: "Find one documentation shortcut via Clinic Assistant", note: "" },
-          { id: "c5", text: "Protect one non-clinical half-day per week", note: "" }
-        ]}
-      ]
-    },
-    energy: {
-      label: "Energy",
-      groups: [
-        { title: "When You Feel Frazzled", items: [
-          { id: "e1", text: "Pause. Name the feeling before acting on it.", note: "" },
-          { id: "e2", text: "Ask: is this mine, or am I absorbing others?", note: "" },
-          { id: "e3", text: "Reach for an herb — internally or just hold the jar", note: "" },
-          { id: "e4", text: "One grounding thing before re-entering the list", note: "" },
-          { id: "e5", text: "If overwhelmed: pick ONE thing, let the rest wait", note: "" }
-        ]},
-        { title: "Protecting Your Energy", items: [
-          { id: "e6", text: "Clinical hours end, and you become Mom. Mark the transition.", note: "" },
-          { id: "e7", text: "Sunday is family first — not a catch-up day", note: "" },
-          { id: "e8", text: "Do highest-drain tasks earlier in the week", note: "" },
-          { id: "e9", text: "Notice when 'driven' becomes 'dissociated pushing'", note: "That's the signal to stop" },
-          { id: "e10", text: "Monthly: one full day with no productivity agenda", note: "" }
-        ]}
-      ]
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katelyn's Manifest Todo · 2026</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
-  }
-};
 
-const GOLD = "#c4a064";
-const DARK = "#2c2825";
-const CREAM = "#f7f4f0";
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #f7f4f0;
+      color: #2c2825;
+      min-height: 100vh;
+    }
 
-function uid() {
-  return Math.random().toString(36).slice(2, 9);
-}
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+    }
 
-function useLocalStorage(key, initial) {
-  const [val, setVal] = useState(() => {
-    try {
-      const stored = localStorage.getItem(key);
-      return stored ? JSON.parse(stored) : initial;
-    } catch { return initial; }
-  });
-  useEffect(() => {
-    try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
-  }, [key, val]);
-  return [val, setVal];
-}
+    /* HEADER */
+    header {
+      background-color: #2c2825;
+      padding: 14px 16px 0;
+    }
 
-function EditableText({ value, onSave, style, multiline }) {
-  const [editing, setEditing] = useState(false);
-  const [draft, setDraft] = useState(value);
-  if (editing) {
-    return multiline
-      ? <textarea autoFocus value={draft} onChange={e => setDraft(e.target.value)}
-          onBlur={() => { onSave(draft); setEditing(false); }}
-          style={{ width:"100%", background:"rgba(255,255,255,0.15)", border:"1px solid "+GOLD, borderRadius:4, padding:"6px 8px", color:"inherit", fontSize:"inherit", fontFamily:"inherit", fontStyle:"inherit", lineHeight:"inherit", resize:"vertical", ...style }} />
-      : <input autoFocus value={draft} onChange={e => setDraft(e.target.value)}
-          onBlur={() => { onSave(draft); setEditing(false); }}
-          onKeyDown={e => e.key === "Enter" && (onSave(draft), setEditing(false))}
-          style={{ width:"100%", background:"rgba(255,255,255,0.15)", border:"1px solid "+GOLD, borderRadius:4, padding:"4px 8px", color:"inherit", fontSize:"inherit", fontFamily:"inherit", fontStyle:"inherit", ...style }} />;
-  }
-  return <span onClick={() => { setDraft(value); setEditing(true); }} style={{ cursor:"text", borderBottom:"1px dashed rgba(196,160,100,0.4)", ...style }} title="Click to edit">{value}</span>;
-}
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding: 0 16px;
+    }
 
-function TaskItem({ item, checked, onCheck, onEdit, onDelete }) {
-  const [editing, setEditing] = useState(false);
-  const [draft, setDraft] = useState(item.text);
-  return (
-    <div style={{ display:"flex", alignItems:"flex-start", gap:10, padding:"9px 0", borderBottom:"1px solid #f0ebe4" }}>
-      <div onClick={() => onCheck(item.id)} style={{ width:17, height:17, border:"1.5px solid "+GOLD, borderRadius:3, flexShrink:0, marginTop:2, background: checked ? GOLD : "transparent", display:"flex", alignItems:"center", justifyContent:"center", cursor:"pointer" }}>
-        {checked && <span style={{ color:"#fff", fontSize:11, lineHeight:1 }}>✓</span>}
+    .header-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #c4a064;
+    }
+
+    .reset-btn {
+      background: none;
+      border: 1px solid rgba(196, 160, 100, 0.4);
+      color: rgba(196, 160, 100, 0.7);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .reset-btn:hover {
+      color: #c4a064;
+      border-color: #c4a064;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      padding: 0 16px 0 16px;
+      padding-bottom: 0;
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: #c4a064;
+      border: 1px solid #c4a064;
+      border-bottom: 1px solid transparent;
+      border-radius: 6px 6px 0 0;
+      padding: 7px 14px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background-color: #c4a064;
+      color: #2c2825;
+      border-bottom: 1px solid #c4a064;
+    }
+
+    /* MAIN CONTENT */
+    main {
+      padding: 24px 16px;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* VISION TAB */
+    .vision-hero {
+      background: linear-gradient(135deg, #2c2825, #4a3728, #2c2825);
+      border-radius: 8px;
+      padding: 44px 32px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .vision-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #c4a064;
+      margin-bottom: 16px;
+      opacity: 0.8;
+    }
+
+    .vision-headline {
+      font-family: Georgia, serif;
+      font-size: 32px;
+      font-weight: 300;
+      color: #f7f2eb;
+      line-height: 1.3;
+      margin-bottom: 20px;
+    }
+
+    .vision-divider {
+      width: 50px;
+      height: 1px;
+      background: #c4a064;
+      margin: 0 auto 20px;
+      opacity: 0.5;
+    }
+
+    .vision-pillars {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .pillar {
+      font-family: Georgia, serif;
+      font-size: 14px;
+      font-style: italic;
+      color: #c4a064;
+    }
+
+    .vision-affirmation {
+      font-family: Georgia, serif;
+      font-size: 17px;
+      font-weight: 300;
+      color: rgba(247, 242, 235, 0.75);
+      font-style: italic;
+      line-height: 1.8;
+      white-space: pre-line;
+    }
+
+    .edit-hint {
+      margin-top: 20px;
+      font-size: 10px;
+      color: rgba(196, 160, 100, 0.5);
+      letter-spacing: 2px;
+    }
+
+    .vision-note {
+      background: #fff;
+      border-radius: 6px;
+      padding: 24px;
+      border-left: 3px solid #c4a064;
+    }
+
+    .vision-note h3 {
+      font-family: Georgia, serif;
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .vision-note p {
+      font-size: 13px;
+      color: #5c4d40;
+      line-height: 1.8;
+    }
+
+    /* EDITABLE TEXT */
+    .editable-text {
+      cursor: text;
+      border-bottom: 1px dashed rgba(196, 160, 100, 0.4);
+      padding: 0 2px;
+    }
+
+    .editable-text:hover {
+      border-bottom-color: #c4a064;
+    }
+
+    .edit-input,
+    .edit-textarea {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid #c4a064;
+      border-radius: 4px;
+      padding: 6px 8px;
+      color: inherit;
+      font-size: inherit;
+      font-family: inherit;
+      font-style: inherit;
+    }
+
+    .edit-textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    /* SECTION CARDS */
+    .section-card {
+      background: #fff;
+      border-radius: 6px;
+      padding: 24px;
+      margin-bottom: 16px;
+      border-left: 3px solid #c4a064;
+    }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #c4a064;
+      margin-bottom: 12px;
+    }
+
+    /* TASK ITEM */
+    .task-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid #f0ebe4;
+    }
+
+    .task-checkbox {
+      width: 17px;
+      height: 17px;
+      border: 1.5px solid #c4a064;
+      border-radius: 3px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      background: transparent;
+      transition: all 0.2s;
+    }
+
+    .task-checkbox.checked {
+      background: #c4a064;
+      color: #fff;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    .task-content {
+      flex: 1;
+    }
+
+    .task-item.checked .task-content {
+      opacity: 0.4;
+    }
+
+    .task-text {
+      font-size: 13px;
+      color: #3d342c;
+      line-height: 1.5;
+      cursor: text;
+    }
+
+    .task-item.checked .task-text {
+      text-decoration: line-through;
+    }
+
+    .task-note {
+      font-size: 11px;
+      color: #9a8470;
+      font-style: italic;
+      margin-top: 1px;
+    }
+
+    .task-delete {
+      background: none;
+      border: none;
+      color: #ccc;
+      font-size: 16px;
+      cursor: pointer;
+      padding: 0 2px;
+      line-height: 1;
+      flex-shrink: 0;
+      transition: color 0.2s;
+    }
+
+    .task-delete:hover {
+      color: #999;
+    }
+
+    .task-edit-input {
+      width: 100%;
+      border: 1px solid #c4a064;
+      border-radius: 3px;
+      padding: 2px 6px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+
+    /* ADD TASK */
+    .add-task-btn {
+      margin-top: 10px;
+      background: none;
+      border: 1px dashed #c4a064;
+      color: #c4a064;
+      border-radius: 4px;
+      padding: 6px 14px;
+      font-size: 12px;
+      cursor: pointer;
+      width: 100%;
+      transition: all 0.2s;
+    }
+
+    .add-task-btn:hover {
+      background: rgba(196, 160, 100, 0.05);
+    }
+
+    .add-task-form {
+      margin-top: 10px;
+      background: #faf8f5;
+      border: 1px solid #e8dfd5;
+      border-radius: 6px;
+      padding: 12px;
+    }
+
+    .add-task-form input {
+      width: 100%;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      padding: 6px 8px;
+      font-size: 13px;
+      font-family: inherit;
+      margin-bottom: 6px;
+    }
+
+    .add-task-form input:last-of-type {
+      margin-bottom: 8px;
+    }
+
+    .form-buttons {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-add {
+      background: #c4a064;
+      color: #2c2825;
+      border: none;
+      border-radius: 4px;
+      padding: 6px 16px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn-add:hover {
+      opacity: 0.9;
+    }
+
+    .btn-cancel {
+      background: none;
+      border: 1px solid #ccc;
+      color: #999;
+      border-radius: 4px;
+      padding: 6px 12px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    /* MODAL */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: #fff;
+      border-radius: 8px;
+      padding: 32px;
+      max-width: 320px;
+      margin: 16px;
+      text-align: center;
+    }
+
+    .modal-title {
+      font-family: Georgia, serif;
+      font-size: 20px;
+      margin-bottom: 12px;
+    }
+
+    .modal-text {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    .modal-buttons {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .btn-confirm {
+      background: #c4a064;
+      color: #2c2825;
+      border: none;
+      border-radius: 4px;
+      padding: 8px 20px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-cancel-modal {
+      background: none;
+      border: 1px solid #ccc;
+      color: #666;
+      border-radius: 4px;
+      padding: 8px 16px;
+      cursor: pointer;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid #ddd5c8;
+      font-family: Georgia, serif;
+      font-size: 12px;
+      font-style: italic;
+      color: #9a8470;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <div class="header-label">Katelyn · 2026</div>
+      <button class="reset-btn" onclick="showResetModal()">Reset Week</button>
+    </div>
+    <div class="tabs" id="tabsContainer"></div>
+  </header>
+
+  <main class="container">
+    <div id="content"></div>
+    <footer>Katelyn Mudry · Solarium · 2026</footer>
+  </main>
+
+  <div class="modal" id="resetModal">
+    <div class="modal-content">
+      <div class="modal-title">Reset for a fresh week?</div>
+      <p class="modal-text">This will uncheck all tasks. Your task list stays the same — just cleared for a new week.</p>
+      <div class="modal-buttons">
+        <button class="btn-confirm" onclick="resetWeek()">Yes, reset</button>
+        <button class="btn-cancel-modal" onclick="hideResetModal()">Cancel</button>
       </div>
-      <div style={{ flex:1, opacity: checked ? 0.4 : 1 }}>
-        {editing
-          ? <input autoFocus value={draft} onChange={e => setDraft(e.target.value)}
-              onBlur={() => { onEdit(item.id, draft); setEditing(false); }}
-              onKeyDown={e => e.key === "Enter" && (onEdit(item.id, draft), setEditing(false))}
-              style={{ width:"100%", border:"1px solid "+GOLD, borderRadius:3, padding:"2px 6px", fontSize:13, fontFamily:"inherit" }} />
-          : <span style={{ fontSize:13, color:"#3d342c", lineHeight:1.5, textDecoration: checked ? "line-through" : "none", cursor:"text" }}
-              onClick={() => { setDraft(item.text); setEditing(true); }}>{item.text}</span>
+    </div>
+  </div>
+
+  <script>
+    // Initial data
+    const INITIAL_DATA = {
+      vision: {
+        headline: "She is already what she is becoming.",
+        pillars: ["Present mother & wife", "Financial ease", "Solarium growing quietly"],
+        affirmation: "Money flows to me steadily, without urgency.\nMy work is rooted. My home is soft.\nI am building something that lasts."
+      },
+      sections: {
+        daily: {
+          label: "Daily & Weekly",
+          groups: [
+            { title: "Every Morning", items: [
+              { id: "d1", text: "Read your vision anchor before screens", note: "Roots the day before the noise starts" },
+              { id: "d2", text: "Name one feeling in your body. One herb ally.", note: "Keeps emotional herbalism living in you" }
+            ]},
+            { title: "During the Day", items: [
+              { id: "d3", text: "One micro-action toward money clarity", note: "Invoice, check a number, record one expense" },
+              { id: "d4", text: "Solarium or Gilded Root: one thing moved forward", note: "Text, email, note — small counts" }
+            ]},
+            { title: "Every Evening", items: [
+              { id: "d5", text: "One win written down, however small", note: "" },
+              { id: "d6", text: "Transition ritual before mom/wife time", note: "Change clothes, tea, herb — mark the shift" }
+            ]},
+            { title: "Monday", items: [
+              { id: "d7", text: "Money check-in: income, invoices, one intention", note: "" },
+              { id: "d8", text: "Set your 3 priorities for the week (not 10)", note: "" }
+            ]},
+            { title: "Midweek", items: [
+              { id: "d9", text: "Solarium/Gilded Root block — even 20 minutes", note: "Tincture notes, supplier contact, review" },
+              { id: "d10", text: "Emotional check: what am I carrying that isn't mine?", note: "" }
+            ]},
+            { title: "Sunday", items: [
+              { id: "d11", text: "Review the week without judgment — what worked?", note: "" },
+              { id: "d12", text: "Prep one thing to reduce Monday friction", note: "Intake forms, herb orders, etc." }
+            ]}
+          ]
+        },
+        money: {
+          label: "Money",
+          groups: [
+            { title: "Get Clear (Do Once)", items: [
+              { id: "m1", text: "List every income stream: clinical, Solarium, Gilded Root", note: "" },
+              { id: "m2", text: "Confirm your bookkeeper has everything current", note: "" },
+              { id: "m3", text: "Set a baseline 'enough' monthly number", note: "What actually covers ease?" },
+              { id: "m4", text: "Open a dedicated Solarium savings sub-account", note: "" },
+              { id: "m5", text: "Know your outstanding invoices by end of this week", note: "" }
+            ]},
+            { title: "Build Flow (Ongoing)", items: [
+              { id: "m6", text: "Confirm Gilded Root supply agreement with Jocelyn", note: "Formalize before launch, however simply" },
+              { id: "m7", text: "Price the 5 tincture bar drinks with margin built in", note: "" },
+              { id: "m8", text: "Set a reorder rhythm — never scramble for stock", note: "" },
+              { id: "m9", text: "Track clinical income weekly — even a tally in notes", note: "" },
+              { id: "m10", text: "Quarterly: raise clinical rates if at capacity", note: "" }
+            ]}
+          ]
+        },
+        solarium: {
+          label: "Solarium",
+          groups: [
+            { title: "Growing Quietly", items: [
+              { id: "s1", text: "Finalize 5 tincture bar drinks for Gilded Root", note: "" },
+              { id: "s2", text: "Document Babusyna Wisdom brand guidelines", note: "Even one page" },
+              { id: "s3", text: "Set herb reorder triggers for 130-herb inventory", note: "" },
+              { id: "s4", text: "Plan one Instagram post per week", note: "" },
+              { id: "s5", text: "Identify products to expand as demand grows", note: "" }
+            ]}
+          ]
+        },
+        gilded: {
+          label: "Gilded Root",
+          groups: [
+            { title: "Setting the Foundation", items: [
+              { id: "g1", text: "Align with Jocelyn on launch timeline & supply needs", note: "" },
+              { id: "g2", text: "Draft simple supply agreement — informal to start", note: "" },
+              { id: "g3", text: "Confirm tincture bar menu & portion sizes", note: "" },
+              { id: "g4", text: "Create labels with Babusyna Wisdom identity", note: "" },
+              { id: "g5", text: "Set monthly check-in cadence with Jocelyn", note: "" }
+            ]}
+          ]
+        },
+        clinical: {
+          label: "Clinical",
+          groups: [
+            { title: "Hold Without Overextending", items: [
+              { id: "c1", text: "Review intake process — what creates friction?", note: "" },
+              { id: "c2", text: "Set a patient capacity ceiling you can honour", note: "" },
+              { id: "c3", text: "Confirm admin has what they need", note: "" },
+              { id: "c4", text: "Find one documentation shortcut via Clinic Assistant", note: "" },
+              { id: "c5", text: "Protect one non-clinical half-day per week", note: "" }
+            ]}
+          ]
+        },
+        energy: {
+          label: "Energy",
+          groups: [
+            { title: "When You Feel Frazzled", items: [
+              { id: "e1", text: "Pause. Name the feeling before acting on it.", note: "" },
+              { id: "e2", text: "Ask: is this mine, or am I absorbing others?", note: "" },
+              { id: "e3", text: "Reach for an herb — internally or just hold the jar", note: "" },
+              { id: "e4", text: "One grounding thing before re-entering the list", note: "" },
+              { id: "e5", text: "If overwhelmed: pick ONE thing, let the rest wait", note: "" }
+            ]},
+            { title: "Protecting Your Energy", items: [
+              { id: "e6", text: "Clinical hours end, and you become Mom. Mark the transition.", note: "" },
+              { id: "e7", text: "Sunday is family first — not a catch-up day", note: "" },
+              { id: "e8", text: "Do highest-drain tasks earlier in the week", note: "" },
+              { id: "e9", text: "Notice when 'driven' becomes 'dissociated pushing'", note: "That's the signal to stop" },
+              { id: "e10", text: "Monthly: one full day with no productivity agenda", note: "" }
+            ]}
+          ]
         }
-        {item.note && <div style={{ fontSize:11, color:"#9a8470", fontStyle:"italic", marginTop:1 }}>{item.note}</div>}
-      </div>
-      <button onClick={() => onDelete(item.id)} style={{ background:"none", border:"none", color:"#ccc", fontSize:16, cursor:"pointer", padding:"0 2px", lineHeight:1, flexShrink:0 }}>×</button>
-    </div>
-  );
-}
+      }
+    };
 
-function AddTask({ onAdd }) {
-  const [open, setOpen] = useState(false);
-  const [text, setText] = useState("");
-  const [note, setNote] = useState("");
-  if (!open) return (
-    <button onClick={() => setOpen(true)} style={{ marginTop:10, background:"none", border:"1px dashed "+GOLD, color:GOLD, borderRadius:4, padding:"6px 14px", fontSize:12, cursor:"pointer", width:"100%", fontWeight:700, letterSpacing:1 }}>+ Add Task</button>
-  );
-  return (
-    <div style={{ marginTop:10, background:"#faf8f5", border:"1px solid #e8dfd5", borderRadius:6, padding:12 }}>
-      <input placeholder="Task..." value={text} onChange={e => setText(e.target.value)}
-        onKeyDown={e => e.key === "Enter" && text.trim() && (onAdd(text.trim(), note.trim()), setText(""), setNote(""), setOpen(false))}
-        style={{ width:"100%", border:"1px solid #ddd", borderRadius:4, padding:"6px 8px", fontSize:13, marginBottom:6, fontFamily:"inherit", boxSizing:"border-box" }} />
-      <input placeholder="Note (optional)..." value={note} onChange={e => setNote(e.target.value)}
-        style={{ width:"100%", border:"1px solid #ddd", borderRadius:4, padding:"6px 8px", fontSize:12, marginBottom:8, fontFamily:"inherit", boxSizing:"border-box" }} />
-      <div style={{ display:"flex", gap:8 }}>
-        <button onClick={() => { if (text.trim()) { onAdd(text.trim(), note.trim()); setText(""); setNote(""); setOpen(false); }}}
-          style={{ background:GOLD, color:DARK, border:"none", borderRadius:4, padding:"6px 16px", fontSize:12, fontWeight:700, cursor:"pointer" }}>Add</button>
-        <button onClick={() => setOpen(false)}
-          style={{ background:"none", border:"1px solid #ccc", color:"#999", borderRadius:4, padding:"6px 12px", fontSize:12, cursor:"pointer" }}>Cancel</button>
-      </div>
-    </div>
-  );
-}
+    // State management
+    let state = {
+      currentTab: 'vision',
+      vision: loadFromStorage('kb_vision', INITIAL_DATA.vision),
+      sections: loadFromStorage('kb_sections', INITIAL_DATA.sections),
+      checked: loadFromStorage('kb_checked', {})
+    };
 
-export default function App() {
-  const [tab, setTab] = useState("vision");
-  const [vision, setVision] = useLocalStorage("kb_vision", INITIAL_DATA.vision);
-  const [sections, setSections] = useLocalStorage("kb_sections", INITIAL_DATA.sections);
-  const [checked, setChecked] = useLocalStorage("kb_checked", {});
-  const [showReset, setShowReset] = useState(false);
+    // Utility functions
+    function uid() {
+      return Math.random().toString(36).slice(2, 9);
+    }
 
-  const toggleCheck = (id) => setChecked(prev => ({ ...prev, [id]: !prev[id] }));
+    function loadFromStorage(key, initial) {
+      try {
+        const stored = localStorage.getItem(key);
+        return stored ? JSON.parse(stored) : initial;
+      } catch {
+        return initial;
+      }
+    }
 
-  const addTask = (sectionKey, groupIdx, text, note) => {
-    setSections(prev => {
-      const s = JSON.parse(JSON.stringify(prev));
-      s[sectionKey].groups[groupIdx].items.push({ id: uid(), text, note });
-      return s;
-    });
-  };
+    function saveToStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch {}
+    }
 
-  const editTask = (sectionKey, groupIdx, id, text) => {
-    setSections(prev => {
-      const s = JSON.parse(JSON.stringify(prev));
-      const item = s[sectionKey].groups[groupIdx].items.find(i => i.id === id);
+    // Update state and save
+    function updateVision(updates) {
+      state.vision = { ...state.vision, ...updates };
+      saveToStorage('kb_vision', state.vision);
+      render();
+    }
+
+    function updateSections(updates) {
+      state.sections = { ...state.sections, ...updates };
+      saveToStorage('kb_sections', state.sections);
+      render();
+    }
+
+    function toggleCheck(id) {
+      state.checked[id] = !state.checked[id];
+      saveToStorage('kb_checked', state.checked);
+      render();
+    }
+
+    function addTask(sectionKey, groupIdx, text, note) {
+      const sections = JSON.parse(JSON.stringify(state.sections));
+      sections[sectionKey].groups[groupIdx].items.push({ id: uid(), text, note });
+      updateSections(sections);
+    }
+
+    function editTask(sectionKey, groupIdx, id, text) {
+      const sections = JSON.parse(JSON.stringify(state.sections));
+      const item = sections[sectionKey].groups[groupIdx].items.find(i => i.id === id);
       if (item) item.text = text;
-      return s;
-    });
-  };
+      updateSections(sections);
+    }
 
-  const deleteTask = (sectionKey, groupIdx, id) => {
-    setSections(prev => {
-      const s = JSON.parse(JSON.stringify(prev));
-      s[sectionKey].groups[groupIdx].items = s[sectionKey].groups[groupIdx].items.filter(i => i.id !== id);
-      return s;
-    });
-  };
+    function deleteTask(sectionKey, groupIdx, id) {
+      const sections = JSON.parse(JSON.stringify(state.sections));
+      sections[sectionKey].groups[groupIdx].items = sections[sectionKey].groups[groupIdx].items.filter(i => i.id !== id);
+      updateSections(sections);
+    }
 
-  const resetAll = () => { setChecked({}); setShowReset(false); };
+    // Modal functions
+    function showResetModal() {
+      document.getElementById('resetModal').classList.add('active');
+    }
 
-  const tabs = ["vision", ...Object.keys(sections)];
-  const tabLabels = { vision: "Vision", ...Object.fromEntries(Object.entries(sections).map(([k,v]) => [k, v.label])) };
+    function hideResetModal() {
+      document.getElementById('resetModal').classList.remove('active');
+    }
 
-  return (
-    <div style={{ fontFamily:"system-ui,sans-serif", background:CREAM, minHeight:"100vh", color:DARK }}>
+    function resetWeek() {
+      state.checked = {};
+      saveToStorage('kb_checked', state.checked);
+      hideResetModal();
+      render();
+    }
 
-      {/* HEADER */}
-      <div style={{ background:DARK, padding:"14px 16px 0" }}>
-        <div style={{ maxWidth:700, margin:"0 auto" }}>
-          <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:12 }}>
-            <div style={{ fontSize:11, fontWeight:700, letterSpacing:3, textTransform:"uppercase", color:GOLD }}>Katelyn · 2026</div>
-            <button onClick={() => setShowReset(true)} style={{ background:"none", border:"1px solid rgba(196,160,100,0.4)", color:"rgba(196,160,100,0.7)", borderRadius:20, padding:"4px 12px", fontSize:10, fontWeight:700, letterSpacing:2, textTransform:"uppercase", cursor:"pointer" }}>Reset Week</button>
+    // Render functions
+    function renderTabs() {
+      const tabs = ['vision', ...Object.keys(state.sections)];
+      const tabLabels = {
+        vision: 'Vision',
+        ...Object.fromEntries(Object.entries(state.sections).map(([k, v]) => [k, v.label]))
+      };
+
+      const tabsContainer = document.getElementById('tabsContainer');
+      tabsContainer.innerHTML = tabs.map(t => `
+        <button class="tab-btn ${state.currentTab === t ? 'active' : ''}" onclick="setTab('${t}')">
+          ${tabLabels[t]}
+        </button>
+      `).join('');
+    }
+
+    function renderVisionTab() {
+      const v = state.vision;
+      return `
+        <div>
+          <div class="vision-hero">
+            <div class="vision-label">Vision Anchor · 2026</div>
+            <div class="vision-headline">
+              <span class="editable-text" onclick="editVisionHeadline()">
+                ${escapeHtml(v.headline)}
+              </span>
+            </div>
+            <div class="vision-divider"></div>
+            <div class="vision-pillars">
+              ${v.pillars.map((p, i) => `
+                <div class="pillar editable-text" onclick="editPillar(${i})">
+                  ${escapeHtml(p)}
+                </div>
+              `).join('')}
+            </div>
+            <div class="vision-affirmation editable-text" onclick="editAffirmation()" style="display: inline-block;">
+              ${escapeHtml(v.affirmation)}
+            </div>
+            <div class="edit-hint">TAP ANY TEXT TO EDIT</div>
           </div>
-          <div style={{ display:"flex", gap:4, overflowX:"auto", paddingBottom:0 }}>
-            {tabs.map(t => (
-              <button key={t} onClick={() => setTab(t)} style={{
-                background: tab===t ? GOLD : "transparent",
-                color: tab===t ? DARK : GOLD,
-                border: "1px solid "+GOLD,
-                borderBottom: tab===t ? "1px solid "+GOLD : "1px solid transparent",
-                borderRadius:"6px 6px 0 0",
-                padding:"7px 14px", fontSize:11, fontWeight:700,
-                letterSpacing:1.5, textTransform:"uppercase", cursor:"pointer",
-                whiteSpace:"nowrap", flexShrink:0
-              }}>{tabLabels[t]}</button>
-            ))}
+          <div class="vision-note">
+            <h3>Return here when scattered.</h3>
+            <p>This is your map back. Not a list of demands — a reminder of what you're already building and who you already are. The drive is already there. This is just permission.</p>
           </div>
         </div>
-      </div>
+      `;
+    }
 
-      {/* RESET MODAL */}
-      {showReset && (
-        <div style={{ position:"fixed", inset:0, background:"rgba(0,0,0,0.5)", display:"flex", alignItems:"center", justifyContent:"center", zIndex:100 }}>
-          <div style={{ background:"#fff", borderRadius:8, padding:32, maxWidth:320, margin:16, textAlign:"center" }}>
-            <div style={{ fontFamily:"Georgia,serif", fontSize:20, marginBottom:12 }}>Reset for a fresh week?</div>
-            <p style={{ fontSize:13, color:"#666", marginBottom:24, lineHeight:1.6 }}>This will uncheck all tasks. Your task list stays the same — just cleared for a new week.</p>
-            <div style={{ display:"flex", gap:10, justifyContent:"center" }}>
-              <button onClick={resetAll} style={{ background:GOLD, color:DARK, border:"none", borderRadius:4, padding:"8px 20px", fontWeight:700, cursor:"pointer" }}>Yes, reset</button>
-              <button onClick={() => setShowReset(false)} style={{ background:"none", border:"1px solid #ccc", color:"#666", borderRadius:4, padding:"8px 16px", cursor:"pointer" }}>Cancel</button>
+    function renderSectionTab() {
+      const section = state.sections[state.currentTab];
+      if (!section) return '';
+
+      return `
+        <div>
+          ${section.groups.map((group, gi) => `
+            <div class="section-card">
+              <div class="section-title">${escapeHtml(group.title)}</div>
+              ${group.items.map(item => renderTaskItem(item, state.currentTab, gi)).join('')}
+              ${renderAddTask(state.currentTab, gi)}
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderTaskItem(item, sectionKey, groupIdx) {
+      const isChecked = state.checked[item.id];
+      return `
+        <div class="task-item ${isChecked ? 'checked' : ''}">
+          <div class="task-checkbox ${isChecked ? 'checked' : ''}" onclick="toggleCheck('${item.id}')">
+            ${isChecked ? '✓' : ''}
+          </div>
+          <div class="task-content">
+            <span class="task-text" onclick="editTaskText('${sectionKey}', ${groupIdx}, '${item.id}', '${escapeHtml(item.text)}')">
+              ${escapeHtml(item.text)}
+            </span>
+            ${item.note ? `<div class="task-note">${escapeHtml(item.note)}</div>` : ''}
+          </div>
+          <button class="task-delete" onclick="deleteTask('${sectionKey}', ${groupIdx}, '${item.id}')">×</button>
+        </div>
+      `;
+    }
+
+    function renderAddTask(sectionKey, groupIdx) {
+      const taskId = `add-${sectionKey}-${groupIdx}`;
+      return `
+        <div>
+          <button class="add-task-btn" onclick="showAddForm('${taskId}')">+ Add Task</button>
+          <div id="${taskId}" style="display: none;">
+            <div class="add-task-form">
+              <input type="text" placeholder="Task..." class="task-input" onkeydown="handleTaskInputKey(event, '${sectionKey}', ${groupIdx})">
+              <input type="text" placeholder="Note (optional)..." class="task-note-input" onkeydown="handleTaskNoteKey(event, '${sectionKey}', ${groupIdx})">
+              <div class="form-buttons">
+                <button class="btn-add" onclick="submitTask('${sectionKey}', ${groupIdx}, '${taskId}')">Add</button>
+                <button class="btn-cancel" onclick="hideAddForm('${taskId}')">Cancel</button>
+              </div>
             </div>
           </div>
         </div>
-      )}
+      `;
+    }
 
-      <div style={{ maxWidth:700, margin:"0 auto", padding:"24px 16px" }}>
+    function render() {
+      renderTabs();
 
-        {/* VISION TAB */}
-        {tab === "vision" && (
-          <div>
-            <div style={{ background:"linear-gradient(135deg,#2c2825,#4a3728,#2c2825)", borderRadius:8, padding:"44px 32px", textAlign:"center", marginBottom:20 }}>
-              <div style={{ fontSize:10, fontWeight:700, letterSpacing:4, textTransform:"uppercase", color:GOLD, marginBottom:16, opacity:0.8 }}>Vision Anchor · 2026</div>
-              <div style={{ fontFamily:"Georgia,serif", fontSize:32, fontWeight:300, color:"#f7f2eb", lineHeight:1.3, marginBottom:20 }}>
-                <EditableText value={vision.headline} onSave={v => setVision(prev => ({...prev, headline:v}))}
-                  style={{ color:"#f7f2eb", fontFamily:"Georgia,serif", fontSize:32, fontWeight:300 }} />
-              </div>
-              <div style={{ width:50, height:1, background:GOLD, margin:"0 auto 20px", opacity:0.5 }} />
-              <div style={{ display:"flex", justifyContent:"center", gap:16, flexWrap:"wrap", marginBottom:24 }}>
-                {vision.pillars.map((p,i) => (
-                  <EditableText key={i} value={p} onSave={v => setVision(prev => { const ps=[...prev.pillars]; ps[i]=v; return {...prev,pillars:ps}; })}
-                    style={{ fontFamily:"Georgia,serif", fontSize:14, fontStyle:"italic", color:GOLD }} />
-                ))}
-              </div>
-              <div style={{ fontFamily:"Georgia,serif", fontSize:17, fontWeight:300, color:"rgba(247,242,235,0.75)", fontStyle:"italic", lineHeight:1.8 }}>
-                <EditableText value={vision.affirmation} onSave={v => setVision(prev => ({...prev, affirmation:v}))}
-                  multiline style={{ fontFamily:"Georgia,serif", fontSize:17, fontStyle:"italic", color:"rgba(247,242,235,0.75)", whiteSpace:"pre-line" }} />
-              </div>
-              <div style={{ marginTop:20, fontSize:10, color:"rgba(196,160,100,0.5)", letterSpacing:2 }}>TAP ANY TEXT TO EDIT</div>
-            </div>
-            <div style={{ background:"#fff", borderRadius:6, padding:24, borderLeft:"3px solid "+GOLD }}>
-              <div style={{ fontFamily:"Georgia,serif", fontSize:18, fontWeight:600, marginBottom:10 }}>Return here when scattered.</div>
-              <p style={{ fontSize:13, color:"#5c4d40", lineHeight:1.8 }}>This is your map back. Not a list of demands — a reminder of what you're already building and who you already are. The driven-and-frazzled feeling means you care deeply. Channel it here first, then take one step.</p>
-            </div>
-          </div>
-        )}
+      const contentDiv = document.getElementById('content');
+      if (state.currentTab === 'vision') {
+        contentDiv.innerHTML = renderVisionTab();
+      } else {
+        contentDiv.innerHTML = renderSectionTab();
+      }
+    }
 
-        {/* SECTION TABS */}
-        {tab !== "vision" && sections[tab] && (
-          <div>
-            {sections[tab].groups.map((group, gi) => (
-              <div key={gi} style={{ background:"#fff", borderRadius:6, padding:24, marginBottom:16, borderLeft:"3px solid "+GOLD }}>
-                <div style={{ fontSize:11, fontWeight:700, letterSpacing:3, textTransform:"uppercase", color:GOLD, marginBottom:12 }}>{group.title}</div>
-                {group.items.map(item => (
-                  <TaskItem key={item.id} item={item} checked={!!checked[item.id]}
-                    onCheck={toggleCheck}
-                    onEdit={(id, text) => editTask(tab, gi, id, text)}
-                    onDelete={(id) => deleteTask(tab, gi, id)} />
-                ))}
-                <AddTask onAdd={(text, note) => addTask(tab, gi, text, note)} />
-              </div>
-            ))}
-          </div>
-        )}
+    // Tab switching
+    function setTab(tab) {
+      state.currentTab = tab;
+      render();
+    }
 
-        <div style={{ textAlign:"center", marginTop:32, paddingTop:20, borderTop:"1px solid #ddd5c8", fontFamily:"Georgia,serif", fontSize:12, fontStyle:"italic", color:"#9a8470" }}>
-          Katelyn Mudry · Solarium · 2026
-        </div>
-      </div>
-    </div>
-  );
-}
+    // Inline editing
+    function editVisionHeadline() {
+      const newValue = prompt('Edit headline:', state.vision.headline);
+      if (newValue !== null) {
+        updateVision({ headline: newValue });
+      }
+    }
+
+    function editPillar(idx) {
+      const newValue = prompt('Edit pillar:', state.vision.pillars[idx]);
+      if (newValue !== null) {
+        const pillars = [...state.vision.pillars];
+        pillars[idx] = newValue;
+        updateVision({ pillars });
+      }
+    }
+
+    function editAffirmation() {
+      const newValue = prompt('Edit affirmation:', state.vision.affirmation);
+      if (newValue !== null) {
+        updateVision({ affirmation: newValue });
+      }
+    }
+
+    function editTaskText(sectionKey, groupIdx, id, currentText) {
+      const newText = prompt('Edit task:', currentText);
+      if (newText !== null) {
+        editTask(sectionKey, groupIdx, id, newText);
+      }
+    }
+
+    // Add task forms
+    function showAddForm(formId) {
+      document.getElementById(formId).style.display = 'block';
+      document.querySelector(`#${formId} .task-input`).focus();
+    }
+
+    function hideAddForm(formId) {
+      document.getElementById(formId).style.display = 'none';
+    }
+
+    function submitTask(sectionKey, groupIdx, formId) {
+      const form = document.getElementById(formId);
+      const text = form.querySelector('.task-input').value.trim();
+      const note = form.querySelector('.task-note-input').value.trim();
+
+      if (text) {
+        addTask(sectionKey, groupIdx, text, note);
+        form.querySelector('.task-input').value = '';
+        form.querySelector('.task-note-input').value = '';
+        hideAddForm(formId);
+      }
+    }
+
+    function handleTaskInputKey(event, sectionKey, groupIdx) {
+      if (event.key === 'Enter') {
+        const formId = `add-${sectionKey}-${groupIdx}`;
+        submitTask(sectionKey, groupIdx, formId);
+      }
+    }
+
+    function handleTaskNoteKey(event, sectionKey, groupIdx) {
+      if (event.key === 'Enter') {
+        const formId = `add-${sectionKey}-${groupIdx}`;
+        submitTask(sectionKey, groupIdx, formId);
+      }
+    }
+
+    // Utility
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // Initialize
+    render();
+  </script>
+</body>
+</html>
